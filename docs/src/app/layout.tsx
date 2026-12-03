@@ -1,7 +1,6 @@
 import "@/styles/globals.css";
 
 import localFont from "next/font/local";
-import Script from "next/script";
 
 import Header from "@/components/header";
 
@@ -103,11 +102,6 @@ const RootLayout = ({ children }: { children: React.ReactNode }) => {
           <Header />
           <main>{children}</main>
         </div>
-        <Script
-          defer
-          data-domain="luxacss.com"
-          src="https://plausible.io/js/script.js"
-        />
       </body>
     </html>
   );
