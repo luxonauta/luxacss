@@ -9,6 +9,7 @@
     "start": "next start"
   },
   "dependencies": {
+    "@next/third-parties": "^16.5.0",
     "gray-matter": "^4.0.3",
     "motion": "^12.23.25",
     "next": "^16.0.7",
