@@ -1,5 +1,6 @@
 import "@/styles/globals.css";
 
+import { GoogleAnalytics } from "@next/third-parties/google";
 import localFont from "next/font/local";
 
 import Header from "@/components/header";
@@ -103,6 +104,7 @@ const RootLayout = ({ children }: { children: React.ReactNode }) => {
           <main>{children}</main>
         </div>
       </body>
+      <GoogleAnalytics gaId="G-ZVMGV2J7LH" />
     </html>
   );
 };
