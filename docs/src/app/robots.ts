@@ -2,9 +2,11 @@ const Robots = () => {
   return {
     rules: [
       {
-        userAgent: "*"
+        userAgent: "*",
+        allow: "/"
       }
     ],
+    sitemap: "https://www.luxacss.com/sitemap.xml",
     host: "https://www.luxacss.com"
   };
 };
