@@ -1,0 +1,33 @@
+# Tells IndexNow (Bing, Yandex and others) about every page in the sitemap
+# once a production deployment on Vercel succeeds.
+name: indexnow
+
+on:
+  deployment_status:
+  workflow_dispatch:
+
+permissions: {}
+
+env:
+  HOST: www.luxacss.com
+  # Served at https://www.luxacss.com/201e0c6d7dd4b5e7a1583e92709de061.txt to prove the site owns it.
+  KEY: 201e0c6d7dd4b5e7a1583e92709de061
+
+jobs:
+  submit:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.deployment_status.state == 'success' &&
+      github.event.deployment.environment == 'Production')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Submit the sitemap
+        run: |
+          urls=$(curl -fsSL "https://$HOST/sitemap.xml" | grep -o '<loc>[^<]*</loc>' | sed -E 's#</?loc>##g')
+          jq -n --arg host "$HOST" --arg key "$KEY" --arg urls "$urls" \
+            '{host: $host, key: $key, keyLocation: "https://\($host)/\($key).txt", urlList: ($urls | split("\n") | map(select(length > 0)))}' \
+            > body.json
+          echo "submitting $(jq '.urlList | length' body.json) urls"
+          curl -fsS -o /dev/null -w '%{http_code}\n' -X POST https://api.indexnow.org/indexnow \
+            -H 'Content-Type: application/json; charset=utf-8' --data @body.json

@@ -36,10 +36,10 @@ export const metadata = {
   applicationName: "Luxa CSS",
   title: {
     default: "Luxa CSS - The Minimalist CSS Library",
-    template: "%s • Luxa CSS"
+    template: "%s • Luxa CSS - The Minimalist CSS Library"
   },
   description:
-    "The minimalist CSS library for quickly designing, building, and shipping!",
+    "The minimalist CSS library for quickly designing, building, and shipping! One small CSS file with fluid typography, spacing, a grid, and utilities.",
   author: {
     name: "Lucas de França",
     url: "https://www.luxonauta.com"
@@ -63,7 +63,7 @@ export const metadata = {
     siteName: "Luxa CSS",
     title: "Luxa CSS - The Minimalist CSS Library",
     description:
-      "The minimalist CSS library for quickly designing, building, and shipping!",
+      "The minimalist CSS library for quickly designing, building, and shipping! One small CSS file with fluid typography, spacing, a grid, and utilities.",
     locale: "en_US",
     type: "website",
     images: [
@@ -79,7 +79,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "Luxa CSS - The Minimalist CSS Library",
     description:
-      "The minimalist CSS library for quickly designing, building, and shipping!",
+      "The minimalist CSS library for quickly designing, building, and shipping! One small CSS file with fluid typography, spacing, a grid, and utilities.",
     creator: "@luxonauta",
     images: ["https://www.luxacss.com/og.png"]
   },
