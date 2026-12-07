@@ -8,7 +8,7 @@ import { getMdxDataFromDirectory } from "@/utils/mdx";
 export const metadata = {
   title: "Recipes",
   description:
-    "Component recipes for you to modify, copy and paste into your projects!",
+    "Component recipes for you to modify, copy and paste into your projects! Small, accessible pieces like badges and switches, built with Luxa CSS.",
   alternates: {
     canonical: "/recipes"
   },
