@@ -90,14 +90,11 @@ const About: React.FC = () => (
     </Section>
     <Section title="Support this project">
       <p>
-        <ExternalLink href="https://x.com/luxonauta">
+        <ExternalLink href="https://www.luxonauta.com">
           I&apos;m Lucas,
         </ExternalLink>{" "}
-        creator of this project & maintainer of the{" "}
-        <ExternalLink href="https://gumroad.com/a/320709843/tPfIDt">
-          Dracula Theme/Pro
-        </ExternalLink>
-        . Luxa is my side project; if you find it valuable, consider:
+        creator of this project. Luxa is my side project; if you find it
+        valuable, consider:
       </p>
       <ul>
         <li>
