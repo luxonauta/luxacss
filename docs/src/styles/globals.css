@@ -5,6 +5,11 @@
   --font-features: "ss03";
   --font-features-capitals: var(--font-features), "case", "cpsp";
 
+  /* the docs' own text sizes; the library's scale and its line height of 1.8 do not change */
+  --font-size: 0.8125rem;
+  --font-size-small: 0.6875rem;
+  --line-height: 1.7;
+
   /*
     the docs' own corner radius. where corner-shape works, corners take the superellipse
     closest to apple's continuous curve; it starts bending at the radius itself, so the
@@ -48,7 +53,8 @@ body {
   min-height: 100dvh;
   background-color: var(--neutral-01);
   color: var(--neutral-09);
-  font-size: 0.75rem;
+  font-size: var(--font-size);
+  line-height: var(--line-height);
   font-family: var(--font-inter);
   font-feature-settings: var(--font-features);
 }

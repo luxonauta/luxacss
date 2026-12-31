@@ -7,8 +7,8 @@
 
 .ad #carbonads #carbon-responsive a {
   color: inherit !important;
-  font-size: 0.75rem !important;
-  line-height: 1.8 !important;
+  font-size: var(--font-size) !important;
+  line-height: var(--line-height) !important;
   font-family: var(--font-inter) !important;
 }
 
