@@ -20,7 +20,7 @@
   background-color: transparent;
   color: var(--neutral-08);
   font-weight: 600;
-  font-size: 0.625rem;
+  font-size: var(--font-size-small);
   font-family: var(--font-commit-mono);
   text-transform: uppercase;
   cursor: pointer;

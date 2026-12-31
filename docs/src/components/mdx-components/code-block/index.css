@@ -17,7 +17,7 @@
 .code-block pre code .token.comment {
   color: var(--neutral-07);
   font-style: italic;
-  font-size: 0.625rem;
+  font-size: var(--font-size-small);
   text-transform: uppercase;
 }
 
