@@ -4,8 +4,8 @@
   right: 0.5em;
   padding: 0.5em;
   border: 0.0625rem solid transparent;
-  border-radius: 0.1875rem;
-  corner-shape: squircle;
+  border-radius: calc(0.1875rem * var(--corner-scale));
+  corner-shape: superellipse(1.384);
   background-color: transparent;
   font-weight: 500;
   transition:

@@ -28,6 +28,7 @@
 }
 
 .rows .container-75 span {
+  font-feature-settings: var(--font-features-capitals);
   text-transform: uppercase;
 }
 
