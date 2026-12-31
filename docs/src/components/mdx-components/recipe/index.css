@@ -9,8 +9,8 @@
   height: 18rem;
   padding: var(--space-01);
   border: 0.0625rem solid var(--neutral-04);
-  border-radius: var(--rounded-sm);
-  corner-shape: squircle;
+  border-radius: var(--corner-sm);
+  corner-shape: superellipse(1.384);
   transition: border-color 240ms var(--fluid);
 }
 

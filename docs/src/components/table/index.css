@@ -4,8 +4,8 @@
   margin: 0.5em 0;
   overflow: auto hidden;
   border: 0.0625rem solid var(--neutral-05);
-  border-radius: var(--rounded-sm);
-  corner-shape: squircle;
+  border-radius: var(--corner-sm);
+  corner-shape: superellipse(1.384);
 }
 
 .table table {

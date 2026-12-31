@@ -10,8 +10,8 @@ section .title {
 
 pre,
 code {
-  border-radius: var(--rounded-sm);
-  corner-shape: squircle;
+  border-radius: var(--corner-sm);
+  corner-shape: superellipse(1.384);
   font-size: inherit;
   font-family: var(--font-commit-mono);
 }
@@ -76,7 +76,7 @@ code {
   width: 100%;
   margin: 0 0 1rem 0;
   overflow: hidden;
-  corner-shape: squircle;
+  corner-shape: superellipse(1.384);
 }
 
 .colors .col {
@@ -186,6 +186,6 @@ code {
   border-right: 0.0625rem solid var(--neutral-04);
   border-bottom: 0.0625rem solid var(--neutral-04);
   border-left: 0.0625rem solid var(--neutral-04);
-  border-bottom-right-radius: var(--rounded-sm);
-  border-bottom-left-radius: var(--rounded-sm);
+  border-bottom-right-radius: var(--corner-sm);
+  border-bottom-left-radius: var(--corner-sm);
 }

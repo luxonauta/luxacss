@@ -13,13 +13,13 @@ Standard CSS offers better accessibility and flexibility. Users can import sourc
 @import "luxacss/css/luxa.css";
 ```
 
-This approach provides native browser support for `@import` statements, better IDE support, and a smaller learning curve for contributors who don't know Sass.
+This approach provides native browser support for `@import` statements, better IDE support, and a smaller learning curve for contributors who don’t know Sass.
 
-Modern CSS has evolved to include features that Sass once provided: CSS custom properties replace Sass variables, native `@import` replaces Sass `@import`, and CSS nesting (gaining browser support) can replace Sass nesting when needed. We don't need Sass-specific features like mixins—standard CSS is sufficient for our needs.
+Modern CSS has evolved to include features that Sass once provided: CSS custom properties replace Sass variables, native `@import` replaces Sass `@import`, and CSS nesting (gaining browser support) can replace Sass nesting when needed. We don’t need Sass-specific features like mixins—standard CSS is sufficient for our needs.
 
 ## PostCSS for building
 
-PostCSS handles essential build tasks: resolving `@import` statements, adding vendor prefixes via Autoprefixer, and minifying output with cssnano. It's JavaScript-based and integrates seamlessly with modern tooling, reducing complexity compared to Sass which required Ruby or a Node.js Sass compiler.
+PostCSS handles essential build tasks: resolving `@import` statements, adding vendor prefixes via Autoprefixer, and minifying output with cssnano. It’s JavaScript-based and integrates seamlessly with modern tooling, reducing complexity compared to Sass which required Ruby or a Node.js Sass compiler.
 
 ## What changed
 

@@ -8,9 +8,23 @@ import Header from "@/components/header";
 const inter = localFont({
   display: "swap",
   preload: true,
-  src: "../../public/fonts/inter/inter.ttf",
+  src: "../../public/fonts/inter/inter.woff2",
   variable: "--font-inter",
-  weight: "400 700"
+  weight: "100 900"
+});
+
+/*
+  The italic is its own family, so it can skip the preload: a face in the same family
+  would be fetched on every page, and few pages have italics. globals.css points
+  the elements that are italic by default at it.
+*/
+const interItalic = localFont({
+  display: "swap",
+  preload: false,
+  src: "../../public/fonts/inter/inter-italic.woff2",
+  style: "italic",
+  variable: "--font-inter-italic",
+  weight: "100 900"
 });
 
 const commitMono = localFont({
@@ -97,7 +111,10 @@ export const viewport = {
 
 const RootLayout = ({ children }: { children: React.ReactNode }) => {
   return (
-    <html lang="en" className={`${inter.variable} ${commitMono.variable}`}>
+    <html
+      lang="en"
+      className={`${inter.variable} ${interItalic.variable} ${commitMono.variable}`}
+    >
       <body>
         <div className="container">
           <Header />

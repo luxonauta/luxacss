@@ -11,6 +11,7 @@
 }
 
 .containers .container-80 span {
+  font-feature-settings: var(--font-features-capitals);
   text-transform: uppercase;
 }
 

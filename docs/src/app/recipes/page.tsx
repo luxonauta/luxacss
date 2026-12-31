@@ -53,9 +53,9 @@ const Recipes = async () => {
           customize it to fit your needs.
         </p>
         <p>
-          All recipes are built with standard CSS and follow Luxa&apos;s
-          minimalist principles—no complex dependencies, just clean,
-          maintainable code that you can understand and modify easily.
+          All recipes are built with standard CSS and follow Luxa’s minimalist
+          principles—no complex dependencies, just clean, maintainable code that
+          you can understand and modify easily.
         </p>
       </div>
       <ul className="list row flow-column-wrap">

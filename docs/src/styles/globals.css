@@ -1,5 +1,25 @@
 @import "../../../dist/expanded/luxa.css";
 
+:root {
+  /* inter's rounded quotes and commas, everywhere; a list of features replaces its parent's, so variants repeat the base */
+  --font-features: "ss03";
+  --font-features-capitals: var(--font-features), "case", "cpsp";
+
+  /*
+    the docs' own corner radius. where corner-shape works, corners take the superellipse
+    closest to apple's continuous curve; it starts bending at the radius itself, so the
+    radius grows for the corner to keep its size. the library's --rounded-sm does not change.
+  */
+  --corner-scale: 1;
+  --corner-sm: calc(var(--rounded-sm) * var(--corner-scale));
+}
+
+@supports (corner-shape: superellipse(1.384)) {
+  :root {
+    --corner-scale: 1.2417;
+  }
+}
+
 * {
   outline-color: var(--neutral-04);
   outline-width: thin;
@@ -15,6 +35,8 @@
 
 html {
   overscroll-behavior: contain;
+  /* the mono font has one weight and leans on a synthetic bold; a synthetic italic is never wanted */
+  font-synthesis: weight;
   touch-action: manipulation;
 }
 
@@ -28,6 +50,7 @@ body {
   color: var(--neutral-09);
   font-size: 0.75rem;
   font-family: var(--font-inter);
+  font-feature-settings: var(--font-features);
 }
 
 main {
@@ -41,9 +64,23 @@ section ul {
   margin: 0;
 }
 
+p {
+  hanging-punctuation: first;
+}
+
 b,
 strong {
   font-weight: 500;
+}
+
+/* the rule on * resets the italic of these elements; this gives it back, with the true italic */
+i,
+em,
+cite,
+dfn,
+var {
+  font-style: italic;
+  font-family: var(--font-inter-italic), var(--font-inter);
 }
 
 hr {
@@ -56,8 +93,8 @@ a {
   font-weight: 500;
   text-decoration: underline;
   text-decoration-color: var(--neutral-07);
-  text-decoration-thickness: 0.0313rem;
-  text-underline-offset: 0.125rem;
+  text-decoration-thickness: from-font;
+  text-underline-offset: 0.11em;
 }
 
 a:has(> code) {
@@ -132,15 +169,14 @@ ul {
   padding: 0.75em 1em;
   gap: 0.5rem;
   border: 0.0625rem solid var(--neutral-04);
-  border-radius: var(--rounded-sm);
-  corner-shape: squircle;
+  border-radius: var(--corner-sm);
+  corner-shape: superellipse(1.384);
   background-color: var(--neutral-01);
   box-shadow: var(--custom-box-shadow);
   color: var(--neutral-09);
   font-weight: 600;
   font-size: inherit;
   line-height: 1;
-  font-family: var(--font-general-sans);
   text-decoration: none;
   cursor: pointer;
   transition: background-color 240ms var(--fluid);
@@ -164,8 +200,8 @@ ul {
 .card {
   padding: var(--space-01);
   border: 0.0625rem solid var(--neutral-04);
-  border-radius: var(--rounded-sm);
-  corner-shape: squircle;
+  border-radius: var(--corner-sm);
+  corner-shape: superellipse(1.384);
   transition: border-color 240ms var(--fluid);
 }
 

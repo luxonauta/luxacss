@@ -31,8 +31,8 @@
   position: absolute;
   inset: 0;
   border: 0.0625rem solid var(--neutral-04);
-  border-radius: var(--rounded-sm);
-  corner-shape: squircle;
+  border-radius: var(--corner-sm);
+  corner-shape: superellipse(1.384);
   background-color: var(--neutral-02);
 }
 

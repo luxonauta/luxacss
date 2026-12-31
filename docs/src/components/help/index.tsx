@@ -11,7 +11,7 @@ const Help = () => (
       >
         an issue.
       </Link>{" "}
-      I&apos;ll be happy to help. 🎈
+      I’ll be happy to help. 🎈
     </p>
   </section>
 );
