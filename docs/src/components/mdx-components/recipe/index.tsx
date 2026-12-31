@@ -1,9 +1,11 @@
 import "./index.css";
 
-import { type ReactElement, use } from "react";
+import fs from "node:fs/promises";
+import path from "node:path";
+
+import type { ReactElement } from "react";
 
 import { Tabs } from "@/components/tabs";
-import { getBasePath } from "@/lib/environment";
 
 import CodeBlock from "../code-block";
 
@@ -12,24 +14,27 @@ interface RecipeProps {
   dirName: string;
 }
 
-const fetchSourceCode = async (dirName: string) => {
-  try {
-    const response = await fetch(
-      `${getBasePath()}/api/source/${dirName.toLowerCase()}`
-    );
-    return await response.json();
-  } catch (error) {
-    console.error("Error fetching source code.\n", error);
-    return null;
-  }
+/**
+ * Reads a recipe's own source files, so the page shows exactly the code it renders.
+ * Recipe pages are built ahead of time, so this runs during the build, from the docs folder.
+ */
+const readSourceCode = async (dirName: string) => {
+  const directory = path.join(
+    process.cwd(),
+    "src/components/recipes",
+    dirName.toLowerCase()
+  );
+
+  const [tsx, css] = await Promise.all([
+    fs.readFile(path.join(directory, "index.tsx"), "utf-8"),
+    fs.readFile(path.join(directory, "index.css"), "utf-8")
+  ]);
+
+  return { tsx, css };
 };
 
-export const Recipe = ({ component, dirName }: RecipeProps) => {
-  const sourceCode = use(fetchSourceCode(dirName));
-
-  if (!sourceCode) {
-    return <span>Something went wrong. Please try again later.</span>;
-  }
+export const Recipe = async ({ component, dirName }: RecipeProps) => {
+  const sourceCode = await readSourceCode(dirName);
 
   return (
     <div className="example">

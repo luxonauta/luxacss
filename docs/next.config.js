@@ -35,7 +35,6 @@ const nextConfig = {
   },
   outputFileTracingRoot: join(__dirname, ".."),
   outputFileTracingIncludes: {
-    "/api/**/*": ["src/components/recipes/**/*"],
     "**/*": ["../dist/**/*", "../css/**/*"]
   }
 };
